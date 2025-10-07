@@ -1,1 +1,148 @@
-/* You can add global styles to this file, and also import other style files */
+@import "tailwindcss";
+@plugin "daisyui";
+
+/* -----------------------------
+   Tema BMV (colores institucionales)
+   ----------------------------- */
+html[data-theme="bmv"]{
+  /* PRIMARY: #0f3757 (HSL ≈ 206 71% 20%) */
+  --p: 206 71% 20%;
+  --pc: 0 0% 100%;
+
+  /* SECONDARY: #a51c2f (HSL ≈ 352 71% 38%) */
+  --s: 352 71% 38%;
+  --sc: 0 0% 100%;
+
+  /* Bases claras */
+  --b1: 0 0% 100%;
+  --b2: 210 20% 98%;
+  --b3: 210 16% 95%;
+  --bc: 215 28% 17%;
+}
+
+/* Botones principales */
+html[data-theme="bmv"] .btn-primary{
+  background-color: hsl(var(--p));
+  border-color: hsl(var(--p));
+  color: hsl(var(--pc));
+}
+html[data-theme="bmv"] .btn-secondary{
+  background-color: hsl(var(--s));
+  border-color: hsl(var(--s));
+  color: hsl(var(--sc));
+}
+
+/* Links “de marca” */
+html[data-theme="bmv"] .link-primary{ color: hsl(var(--p)); }
+html[data-theme="bmv"] .link-secondary{ color: hsl(var(--s)); }
+
+/* Texto con colores de marca */
+html[data-theme="bmv"] .text-primary    { color: hsl(var(--p)) !important; }
+html[data-theme="bmv"] .text-secondary  { color: hsl(var(--s)) !important; }
+html[data-theme="bmv"] .text-on-primary   { color: hsl(var(--pc)) !important; }
+html[data-theme="bmv"] .text-on-secondary { color: hsl(var(--sc)) !important; }
+
+/* Estados de foco (inputs/select/textarea) accesibles y coherentes */
+html[data-theme="bmv"] .input:focus,
+html[data-theme="bmv"] .textarea:focus,
+html[data-theme="bmv"] .select:focus {
+  outline: none;
+  border-color: hsl(var(--p)) !important;
+  box-shadow: 0 0 0 3px hsl(var(--p) / 0.15) !important;
+}
+
+/* Utilitarios de borde/ring por color */
+html[data-theme="bmv"] .border-primary   { border-color: hsl(var(--p)) !important; }
+html[data-theme="bmv"] .border-secondary { border-color: hsl(var(--s)) !important; }
+html[data-theme="bmv"] .ring-primary     { --tw-ring-color: hsl(var(--p)) !important; }
+html[data-theme="bmv"] .ring-secondary   { --tw-ring-color: hsl(var(--s)) !important; }
+
+/* -----------------------------
+   Variantes y estados (UX)
+   ----------------------------- */
+
+/* Hover / active de botones */
+html[data-theme="bmv"] .btn-primary:hover { filter: brightness(0.92); }
+html[data-theme="bmv"] .btn-primary:active { filter: brightness(0.85); }
+html[data-theme="bmv"] .btn-secondary:hover { filter: brightness(0.92); }
+html[data-theme="bmv"] .btn-secondary:active { filter: brightness(0.85); }
+
+/* Botón outline con color de marca */
+html[data-theme="bmv"] .btn-outline.btn-primary {
+  color: hsl(var(--p));
+  border-color: hsl(var(--p));
+}
+html[data-theme="bmv"] .btn-outline.btn-primary:hover {
+  background-color: hsl(var(--p));
+  color: hsl(var(--pc));
+}
+html[data-theme="bmv"] .btn-outline.btn-secondary {
+  color: hsl(var(--s));
+  border-color: hsl(var(--s));
+}
+html[data-theme="bmv"] .btn-outline.btn-secondary:hover {
+  background-color: hsl(var(--s));
+  color: hsl(var(--sc));
+}
+
+/* Links por defecto (si no usas .link-*) */
+html[data-theme="bmv"] a:not(.btn):not(.link-primary):not(.link-secondary) {
+  color: hsl(var(--p));
+}
+html[data-theme="bmv"] a:not(.btn):hover {
+  color: hsl(var(--s));
+}
+
+/* Foco visible para botones */
+html[data-theme="bmv"] .btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px hsl(var(--p) / 0.18);
+}
+
+/* Divider alineado a base */
+html[data-theme="bmv"] .divider { color: hsl(var(--bc)); }
+html[data-theme="bmv"] .divider:before,
+html[data-theme="bmv"] .divider:after {
+  background-color: hsl(var(--b3));
+}
+
+/* Checkbox / radio con acento primario */
+html[data-theme="bmv"] .checkbox:checked,
+html[data-theme="bmv"] .radio:checked {
+  border-color: hsl(var(--p));
+}
+
+/* Alerts con “borde de marca” (sutil) */
+html[data-theme="bmv"] .alert-error { border-left: 4px solid hsl(var(--s)); }
+html[data-theme="bmv"] .alert-info  { border-left: 4px solid hsl(var(--p)); }
+
+/* Badges por si usas .badge-primary/.badge-secondary */
+html[data-theme="bmv"] .badge-primary {
+  background-color: hsl(var(--p));
+  color: hsl(var(--pc));
+  border-color: transparent;
+}
+html[data-theme="bmv"] .badge-secondary {
+  background-color: hsl(var(--s));
+  color: hsl(var(--sc));
+  border-color: transparent;
+}
+
+/* (Opcional) Botón link “de texto” con marca */
+html[data-theme="bmv"] .btn-link.btn-primary { color: hsl(var(--p)); }
+html[data-theme="bmv"] .btn-link.btn-secondary { color: hsl(var(--s)); }
+
+@layer components {
+  .required .label .label-text::after {
+    content: " *";
+    color: hsl(var(--s));
+    margin-left: 0.125rem;
+    font-weight: 600;
+  }
+}
+
+::placeholder {
+  color: #9ca3af;
+  opacity: 1;
+}
+

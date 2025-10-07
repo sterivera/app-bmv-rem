@@ -1,0 +1,108 @@
+<section class="min-h-screen bg-base-200">
+  <div class="container mx-auto px-4 py-12">
+    <div class="mx-auto w-full max-w-md">
+      <div class="card bg-base-100 shadow-xl rounded-2xl" style="border-top: 4px solid hsl(var(--s))">
+        <div class="card-body p-6 md:p-7">
+          <!-- Header -->
+          <div class="flex items-center justify-center gap-3">
+            <img src="logos/bmv-color-50x50.png" alt="BMV" class="h-8 w-auto" />
+            <h1 class="text-xl font-bold text-primary">Acceso Empresa</h1>
+          </div>
+          <p class="text-center text-sm text-base-content/70 mt-2">
+            Ingresa para publicar vacantes y gestionar postulaciones.
+          </p>
+
+          <!-- Social -->
+          <div class="mt-5 grid grid-cols-3 gap-3">
+            <button type="button" class="btn btn-outline w-full border-base-300 hover:text-white"
+              style="--tw-border-opacity: 1; border-color: #666666" (click)="social('microsoft')"
+              aria-label="Ingresar con Microsoft" title="Ingresar con Microsoft">
+              <fa-icon [icon]="faMicrosoft" class="w-5 h-5"></fa-icon>
+            </button>
+
+            <button type="button" class="btn btn-outline w-full border-base-300 hover:text-white"
+              style="--tw-border-opacity: 1; border-color: #4285f4; --tw-bg-opacity: 1" (click)="social('google')"
+              aria-label="Ingresar con Google" title="Ingresar con Google"
+              onmouseenter="this.style.backgroundColor='#4285F4';"
+              onmouseleave="this.style.backgroundColor='transparent';">
+              <fa-icon [icon]="faGoogle" class="w-5 h-5"></fa-icon>
+            </button>
+
+            <button type="button" class="btn btn-outline w-full border-base-300 hover:text-white"
+              style="--tw-border-opacity: 1; border-color: #0a66c2" (click)="social('linkedin')"
+              aria-label="Ingresar con LinkedIn" title="Ingresar con LinkedIn">
+              <fa-icon [icon]="faLinkedin" class="w-5 h-5"></fa-icon>
+            </button>
+          </div>
+
+          <div class="divider my-5 text-secondary">o continúa con tu cuenta</div>
+
+          <!-- Form -->
+          <form class="flex flex-col gap-5 mt-3" [formGroup]="form" (ngSubmit)="onSubmit()">
+            <!-- Email / usuario -->
+            <label class="form-control block w-full required">
+              <div class="label">
+                <span class="label-text">Email o usuario</span>
+              </div>
+
+              <input class="input input-bordered pl-9 w-full" formControlName="emailOrUser" autocomplete="username"
+                [attr.aria-invalid]=" 
+                  f.emailOrUser.invalid && (f.emailOrUser.touched || f.emailOrUser.dirty) 
+                    ? true 
+                    : null 
+                " />
+              <div class="label h-auto p-0">
+                <span class="label-text-alt text-error block mt-1"
+                  *ngIf="f.emailOrUser.touched && f.emailOrUser.invalid">
+                  Requerido
+                </span>
+              </div>
+            </label>
+
+            <!-- Password -->
+            <label class="form-control block w-full required">
+              <div class="label">
+                <span class="label-text">Contraseña</span>
+                <button type="button" class="btn btn-ghost btn-xs gap-1" (click)="showPassword.set(!showPassword())">
+                  <fa-icon [icon]="showPassword() ? faEyeSlash : faEye" class="w-4 h-4"></fa-icon>
+                  {{ showPassword() ? 'Ocultar' : 'Mostrar' }}
+                </button>
+              </div>
+
+              <input [type]="showPassword() ? 'text' : 'password'" class="input input-bordered pl-9 w-full"
+                formControlName="password" autocomplete="current-password" [attr.aria-invalid]=" 
+                  f.password.invalid && (f.password.touched || f.password.dirty) ? true : null 
+                " />
+              <div class="label h-auto p-0">
+                <span class="label-text-alt text-error block mt-1" *ngIf="f.password.touched && f.password.invalid">
+                  {{ f.password.errors?.['required'] ? 'Requerido' : 'Mínimo 6 caracteres' }} </span>
+              </div>
+            </label>
+
+            <!-- Acciones -->
+            <div class="flex items-center justify-between">
+              <label class="flex items-center gap-2 text-sm">
+                <input type="checkbox" class="checkbox checkbox-sm" formControlName="remember" />
+                Recordarme
+              </label>
+              <a class="link link-primary text-sm">¿Olvidaste tu contraseña?</a>
+            </div>
+
+            <!-- Submit (DENTRO del form) -->
+            <button type="submit" class="btn btn-primary w-full" [class.loading]="loading()" [disabled]="!canSubmit()"
+              [attr.aria-busy]="loading() ? true : null">
+              <span *ngIf="!loading()">Ingresar</span>
+              <span *ngIf="loading()" class="flex items-center gap-2">
+                <fa-icon [icon]="faSpinner" class="w-4 h-4 fa-spin"></fa-icon>
+                Ingresando…
+              </span>
+            </button>
+          </form>
+          <p class="mt-5 text-center text-sm"> ¿No tienes cuenta?
+            <a class="link link-secondary">Registra tu cuenta Empresa</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

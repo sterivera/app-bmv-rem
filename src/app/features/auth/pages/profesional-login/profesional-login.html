@@ -1,0 +1,147 @@
+<section class="min-h-screen bg-base-200 flex items-center">
+    <div class="container mx-auto px-4">
+        <div class="mx-auto w-full max-w-md">
+            <div class="card bg-base-100 shadow-xl rounded-2xl" style="border-top: 4px solid hsl(var(--s))">
+                <div class="card-body p-6 md:p-7">
+                    <!-- Header -->
+                    <div class="flex items-center justify-center gap-3">
+                        <img src="logos/bmv-color-50x50.png" alt="BMV" class="h-8 w-auto" />
+                        <h1 class="text-xl font-bold text-primary">Acceso Profesional</h1>
+                    </div>
+                    <p class="text-center text-sm text-base-content/70 mt-2"> Ingresa para postular y gestionar tu
+                        perfil.
+                    </p>
+
+                    <!-- Selector de identificador -->
+                    <div class="divider my-5 text-secondary">Elige cómo quieres identificarte</div>
+                    <div class="flex justify-center">
+                        <div class="join"> <button type="button" class="join-item btn btn-sm"
+                                [class.btn-primary]="mode() === 'email'" [class.btn-outline]="mode() !== 'email'"
+                                (click)="switchMode('email')">
+                                Email
+                            </button>
+
+                            <button type="button" class="join-item btn btn-sm"
+                                [class.btn-primary]="mode() === 'usuario'" [class.btn-outline]="mode() !== 'usuario'"
+                                (click)="switchMode('usuario')">
+                                Usuario
+                            </button>
+
+                            <button type="button" class="join-item btn btn-sm" [class.btn-primary]="mode() === 'cedula'"
+                                [class.btn-outline]="mode() !== 'cedula'" (click)="switchMode('cedula')">
+                                Cédula
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Form -->
+                    <form class="flex flex-col gap-5 mt-3" [formGroup]="form" (ngSubmit)="onSubmit()">
+                        <!-- Email -->
+                        <label class="form-control block w-full" *ngIf="mode() === 'email'"
+                            [class.required]="hasRequired('email')">
+                            <div class="label">
+                                <span class="label-text">Email</span>
+                            </div> <input class="input input-bordered w-full" formControlName="email" type="email"
+                                autocomplete="email" [attr.aria-required]="hasRequired('email') ? true : null"
+                                [attr.aria-invalid]="  
+                  form.controls.email.touched && form.controls.email.invalid ? true : null  
+                " />
+                            <div class="label h-auto p-0">
+                                <span class="label-text-alt text-error block mt-1"
+                                    *ngIf="form.controls.email.touched && form.controls.email.invalid">
+                                    {{ form.controls.email.errors?.['required'] ? 'Requerido' : 'Correo no válido' }}
+                                </span>
+                            </div>
+                        </label>
+
+                        <!-- Usuario -->
+                        <label class="form-control block w-full" *ngIf="mode() === 'usuario'"
+                            [class.required]="hasRequired('usuario')">
+                            <div class="label">
+                                <span class="label-text">Usuario</span>
+                            </div> <input class="input input-bordered w-full" formControlName="usuario"
+                                autocomplete="username" [attr.aria-required]="hasRequired('usuario') ? true : null"
+                                [attr.aria-invalid]="  
+                  form.controls.usuario.touched && form.controls.usuario.invalid ? true : null  
+                " />
+                            <div class="label h-auto p-0">
+                                <span class="label-text-alt text-error block mt-1"
+                                    *ngIf="form.controls.usuario.touched && form.controls.usuario.invalid">
+                                    Requerido
+                                </span>
+                            </div>
+                        </label>
+
+                        <!-- Cédula -->
+                        <label class="form-control block w-full" *ngIf="mode() === 'cedula'"
+                            [class.required]="hasRequired('cedula')">
+                            <div class="label">
+                                <span class="label-text">Cédula</span>
+                            </div> <input type="text" class="input input-bordered w-full" formControlName="cedula"
+                                inputmode="numeric" maxlength="10" placeholder="10 dígitos" autocomplete="off"
+                                (input)="onCedulaInput($event)"
+                                [attr.aria-required]="hasRequired('cedula') ? true : null"
+                                [attr.aria-invalid]="f.cedula.touched && f.cedula.invalid ? true : null" />
+
+                            <div class="label h-auto p-0">
+                                <span class="label-text-alt text-error" *ngIf="f.cedula.touched && f.cedula.invalid">
+                                    {{
+                                    f.cedula.errors?.['required'] ? 'Requerido' :
+                                    f.cedula.errors?.['formato'] ? 'Debe tener 10 dígitos' :
+                                    f.cedula.errors?.['provincia'] ? 'Provincia inválida' :
+                                    f.cedula.errors?.['tercero'] ? 'El 3er dígito debe ser 0–5' :
+                                    f.cedula.errors?.['verificador'] ? 'Cédula no válida' :
+                                    'Cédula no válida'
+                                    }}
+                                </span>
+                            </div>
+                        </label>
+
+                        <!-- Password -->
+                        <label class="form-control block w-full required">
+                            <div class="label">
+                                <span class="label-text">Contraseña</span>
+                                <button type="button" class="btn btn-ghost btn-xs gap-1"
+                                    (click)="showPassword.set(!showPassword())">
+                                    <fa-icon [icon]="showPassword() ? faEyeSlash : faEye" class="w-4 h-4"></fa-icon>
+                                    {{ showPassword() ? 'Ocultar' : 'Mostrar' }}
+                                </button>
+                            </div>
+                            <input [type]="showPassword() ? 'text' : 'password'" class="input input-bordered w-full"
+                                formControlName="password" autocomplete="current-password" [attr.aria-required]="true"
+                                [attr.aria-invalid]="  
+                  form.controls.password.touched && form.controls.password.invalid ? true : null  
+                " />
+                            <div class="label h-auto p-0">
+                                <span class="label-text-alt text-error block mt-1"
+                                    *ngIf="form.controls.password.touched && form.controls.password.invalid">
+                                    {{ form.controls.password.errors?.['required'] ? 'Requerido' : 'Mínimo 6 caracteres'
+                                    }}
+                                </span>
+                            </div>
+                        </label>
+
+                        <!-- Acciones -->
+                        <div class="flex items-center justify-between">
+                            <label class="flex items-center gap-2 text-sm">
+                                <input type="checkbox" class="checkbox checkbox-sm" formControlName="remember" />
+                                Recordarme
+                            </label>
+                            <a class="link link-primary text-sm">¿Olvidaste tu contraseña?</a>
+                        </div>
+
+                        <!-- Submit --> <button class="btn btn-primary w-full" [class.loading]="loading()"
+                            [disabled]="!canSubmit()">
+                            {{ loading() ? 'Ingresando…' : 'Ingresar' }}
+                        </button>
+                    </form>
+
+                    <!-- Footer -->
+                    <p class="mt-5 text-center text-sm"> ¿No tienes cuenta?
+                        <a class="link link-secondary">Registra tu cuenta Profesional</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
