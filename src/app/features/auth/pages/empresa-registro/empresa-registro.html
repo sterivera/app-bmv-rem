@@ -1,0 +1,124 @@
+<div class="flex justify-center items-center min-h-screen bg-base-200" data-theme="bmv">
+  <div class="card w-full max-w-4xl bg-base-100 shadow-xl p-8 md:p-12">
+    <h1 class="text-2xl font-bold text-center mb-6 text-primary">
+      Registra tu empresa en **NetworkingMachala**
+    </h1>
+
+    <form (ngSubmit)="onSubmit()">
+      <div class="divider text-lg font-semibold text-primary">Información de la Empresa</div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+        <div class="form-control required">
+          <label class="label">
+            <span class="label-text">Nombre de la empresa</span>
+          </label>
+          <input type="text" placeholder="" class="input input-bordered w-full" required name="nombre" [(ngModel)]="empresa.nombre" />
+        </div>
+
+        <div class="form-control required">
+          <label class="label">
+            <span class="label-text">Razón social</span>
+          </label>
+          <input type="text" placeholder="" class="input input-bordered w-full" required name="razonSocial" [(ngModel)]="empresa.razonSocial" />
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-4">
+        <div class="form-control required md:col-span-2">
+          <label class="label">
+            <span class="label-text">Ruc/Condición fiscal</span>
+          </label>
+          <input type="text" placeholder="" class="input input-bordered w-full" required name="ruc" [(ngModel)]="empresa.ruc" />
+        </div>
+
+        <div class="form-control required">
+          <label class="label">
+            <span class="label-text">Provincia</span>
+          </label>
+          <select class="select select-bordered w-full" required name="provincia" [(ngModel)]="empresa.provincia">
+            <option disabled value="">Selecciona</option>
+            <option>El Oro</option>
+            </select>
+        </div>
+
+        <div class="form-control required">
+          <label class="label">
+            <span class="label-text">Cantón</span>
+          </label>
+          <select class="select select-bordered w-full" required name="canton" [(ngModel)]="empresa.canton">
+            <option disabled value="">Selecciona</option>
+            <option>Machala</option>
+            </select>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+        <div class="form-control required">
+          <label class="label">
+            <span class="label-text">Direccion</span>
+          </label>
+          <input type="text" placeholder="" class="input input-bordered w-full" required name="direccion" [(ngModel)]="empresa.direccion" />
+        </div>
+
+        <div class="form-control required">
+          <label class="label">
+            <span class="label-text">Teléfono</span>
+          </label>
+          <label class="input-group">
+            <span class="bg-base-200 border-r-0 border-base-300">+593</span>
+            <input type="tel" placeholder="" class="input input-bordered w-full" required name="telefono" [(ngModel)]="empresa.telefono" />
+          </label>
+        </div>
+
+        <div class="form-control required">
+          <label class="label">
+            <span class="label-text">Cantidad de empleados</span>
+          </label>
+          <select class="select select-bordered w-full" required name="empleados" [(ngModel)]="empresa.cantidadEmpleados">
+            <option disabled value="">Selecciona</option>
+            <option>Entre 1 y 50</option>
+            <option>Entre 50 y 100</option>
+            <option>Más de 100</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+        <div class="form-control required">
+          <label class="label">
+            <span class="label-text">Email</span>
+          </label>
+          <input type="email" placeholder="" class="input input-bordered w-full" required name="email" [(ngModel)]="empresa.email" />
+        </div>
+
+        <div class="form-control required">
+          <label class="label">
+            <span class="label-text">Contraseña</span>
+          </label>
+          <input type="password" class="input input-bordered w-full" required name="password" [(ngModel)]="empresa.password" />
+        </div>
+
+        <div class="form-control">
+          <label class="label">
+            <span class="label-text">Logo</span>
+          </label>
+          <input type="text" placeholder="" class="input input-bordered w-full" name="logo" [(ngModel)]="empresa.logo" />
+        </div>
+      </div>
+
+      <div class="flex items-start justify-center mb-6">
+        <label class="label cursor-pointer p-0">
+          <input type="checkbox" required name="aceptoTerminos" [(ngModel)]="empresa.aceptoTerminos" class="checkbox checkbox-primary mr-3 mt-1" />
+          <span class="label-text text-sm">
+            Acepto los <a href="#" class="link link-primary">Términos y Condiciones</a>, <a href="#" class="link link-primary">Política de Privacidad</a>, Condiciones de contratación, Política de Cookies, Solicitud de Ayuda.
+          </span>
+        </label>
+      </div>
+
+      <div class="flex justify-center space-x-4">
+        <button type="submit" class="btn btn-primary px-10">Update</button>
+        <button type="button" class="btn btn-primary btn-secondary px-10">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
